@@ -7,5 +7,5 @@
   # nextcloud = import ./nextcloud;
   # nix-gitlab-runner = import ./nix-gitlab-runner;
   tailscale = import ./tailscale;
-  vaultwarden = import ./vaultwarden;
+  # vaultwarden = import ./vaultwarden;
 }
