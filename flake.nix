@@ -7,14 +7,11 @@
     synix.url = "git+https://git.sid.ovh/sid/synix.git?ref=release-26.05";
     synix.inputs.nixpkgs.follows = "nixpkgs";
 
-    deploy-rs.url = "github:serokell/deploy-rs";
-    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
+    # deploy-rs.url = "github:serokell/deploy-rs";
+    # deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
 
     nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
     nixos-mailserver.inputs.nixpkgs.follows = "nixpkgs";
-
-    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
-    nix-minecraft.inputs.nixpkgs.follows = "nixpkgs";
 
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -78,7 +75,6 @@
 
       nixosConfigurations = {
         edge = mkNixosConfiguration "x86_64-linux" [ ./hosts/edge ];
-        portuus = mkNixosConfiguration "x86_64-linux" [ ./hosts/portuus ];
       };
 
       deploy = {
@@ -97,7 +93,6 @@
         autoRollback = true;
         magicRollback = true;
         nodes = {
-          portuus = mkNode "portuus" constants.hosts.portuus.ip "x86_64-linux";
           edge = mkNode "edge" constants.hosts.edge.ip "x86_64-linux";
         };
       };

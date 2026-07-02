@@ -1,5 +1,5 @@
 {
-  normalUsers.susagi= {
+  normalUsers.susagi = {
     extraGroups = [
       "wheel"
     ];

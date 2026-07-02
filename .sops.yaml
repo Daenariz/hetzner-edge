@@ -1,15 +1,10 @@
 keys:
-  - &host_portuus age1lghtkhxlz2tc5j9cjm6ancvz4a0mkgevjw4e2mhfar7cr5atl50snr5rs4
-  - &host_edge age194tp22lgh6uw3lcg2u0j9ylllfvs6anjk4ns7prhy8e08k20q3jq439e6c
-  - &user_steffen age1e8p35795htf7twrejyugpzw0qja2v33awcw76y4gp6acnxnkzq0s935t4t
+  - &host_edge age1fph89t6lh4d2yvpu67ym7d8fmwxcwdrdn7jul02l46rz29n5myhsw5rg0q
+  - &user_susagi age1g892agvnalhn7f3p5kc3l4hfjusnl947kt9g7l62wyzl2amuxyrqlcxeq7
+
 creation_rules:
-  - path_regex: hosts/portuus/secrets/secrets.yaml$
-    key_groups:
-      - age:
-          - *user_steffen
-          - *host_portuus
   - path_regex: hosts/edge/secrets/secrets.yaml$
     key_groups:
       - age:
-          - *user_steffen
+          - *user_susagi
           - *host_edge

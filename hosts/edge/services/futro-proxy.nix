@@ -8,27 +8,60 @@ let
   futroIP = c.hosts.futro.ip;
   s = c.services;
 
-  mkProxy = subdomain: extraConfig: {
+  mkProxy = subdomain: extraConfig: proxyWebsockets: {
+    # mkProxy =
+    #   {
+    #     subdomain ? "",
+    #     extraConfig ? "",
+    #     proxyWebsockets ? false,
+    #   }:
+    # {
     "${subdomain}.${c.domain}" = {
       enableACME = true;
       forceSSL = true;
       locations."/" = {
         proxyPass = "http://${futroIP}";
         inherit extraConfig;
+        inherit proxyWebsockets;
       };
     };
   };
 in
 {
   services.nginx.virtualHosts = lib.mkMerge [
-    # (mkProxy s.forgejo.subdomain "client_max_body_size 0;")
+    (mkProxy s.forgejo.subdomain "client_max_body_size 0;" false)
     # (mkProxy s.gitlab-pages.subdomain "")
-    # (mkProxy s.nextcloud.subdomain "client_max_body_size 1G;")
-    # (mkProxy s.immich.subdomain "client_max_body_size 5G;")
-    (mkProxy s.vaultwarden.subdomain "")
-    (mkProxy s.radicale.subdomain "")
-    # (mkProxy s.jirafeau.subdomain "")
+    (mkProxy s.nextcloud.subdomain "client_max_body_size 1G;" false)
+    (mkProxy s.vaultwarden.subdomain "" false)
+    (mkProxy s.radicale.subdomain "" false)
+    (mkProxy "riichi" "" true)
+    # (mkProxy "office" "" true)
+    # (mkProxy "ai" "" true)
 
+    {
+      "riichi.kokushi-musou.de" = {
+        enableACME = true;
+        forceSSL = true;
+        locations."/" = {
+          proxyPass = "http://${futroIP}";
+          proxyWebsockets = true;
+        };
+      };
+    }
+    {
+      "ai.${c.domain}" = {
+        enableACME = true;
+        forceSSL = true;
+        locations."/" = {
+          proxyPass = "http://${futroIP}:8083";
+          proxyWebsockets = true;
+          extraConfig = ''
+            proxy_set_header X-Accel-Buffering no;
+            proxy_buffering off;
+          '';
+        };
+      };
+    }
     # Matrix Synapse + Maubot (on root domain)
     {
       "${c.domain}" = {
