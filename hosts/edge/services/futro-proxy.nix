@@ -34,6 +34,10 @@ in
     (mkProxy s.nextcloud.subdomain "client_max_body_size 1G;" false)
     (mkProxy s.vaultwarden.subdomain "" false)
     (mkProxy s.radicale.subdomain "" false)
+    (mkProxy s.donetick.subdomain ''
+      proxy_buffering off;
+      proxy_set_header X-Accel-Buffering no;
+    '' true)
     (mkProxy "riichi" "" true)
     # (mkProxy "office" "" true)
     # (mkProxy "ai" "" true)

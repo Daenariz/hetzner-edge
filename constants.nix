@@ -44,6 +44,10 @@ rec {
       fqdn = "vault." + domain;
       port = 8222;
     };
+    donetick = {
+      subdomain = "tick";
+      fqdn = "tick." + domain;
+    };
   };
 
   mail = {
