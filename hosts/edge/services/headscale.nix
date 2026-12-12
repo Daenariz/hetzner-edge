@@ -11,6 +11,7 @@
   services.headscale = {
     enable = true;
     openFirewall = true;
+    settings.derp.server.stun_listen_addr = "0.0.0.0:3479";
     reverseProxy = {
       enable = true;
       subdomain = "head";
